@@ -19,6 +19,25 @@ and an in-page speed test. Wi-Fi names shown are placeholders.*
 | **Web UI** | Full de-brand (no Boost/Sprint/Franklin), hotspot-photo logo, **"R850 Reborn"** label under the logo, live **Carrier** row (reads the attached PLMN), **Signal & Performance** panel (RSRP/RSRQ/SINR gauges + band/EARFCN/PCI/RSSI/TX-power/RRC/IP), numeric **battery %** in the status bar, and an in-page **Speed Test** button (M-Lab NDT7 — the engine behind Google's speed test — 5 s each way, manual, never auto-runs). |
 | **OLED** | Carrier logo on the device screen swapped from the Sprint-era mark to **AT&T**. |
 
+## Supported LTE bands
+
+The R850's modem scans and attaches on the bands below (its full supported band-scan set). The
+connection fix doesn't add bands — it just lets the modem pick the right one automatically instead
+of being pinned to the dead Sprint network. On AT&T this unit normally camps on **B2 / B4 / B12**.
+
+| Channel (band) | Frequency | US carriers |
+|----------------|-----------|-------------|
+| **Band 2**  | 1900 MHz (PCS)              | AT&T · T-Mobile · Verizon |
+| **Band 4**  | 1700/2100 MHz (AWS-1)       | AT&T · T-Mobile · Verizon · U.S. Cellular |
+| **Band 5**  | 850 MHz (CLR)               | AT&T · Verizon · U.S. Cellular |
+| **Band 12** | 700 MHz (lower a/b/c)       | AT&T · T-Mobile · U.S. Cellular |
+| **Band 25** | 1900 MHz (PCS, extended)    | T-Mobile (ex-Sprint) |
+| **Band 26** | 850 MHz (extended)          | T-Mobile (ex-Sprint) · U.S. Cellular |
+| **Band 41** | 2500 MHz (TDD, BRS/EBS)     | T-Mobile (ex-Sprint) |
+
+> It does **not** support Verizon's primary **B13** (700 c) or the newer **B66/B71**, so Verizon and
+> T-Mobile coverage is partial — AT&T is the best-covered network for this hardware.
+
 ## Requirements (operator machine)
 
 `bash`, `sshpass`, `ssh`, `base64`, `md5sum` (or `md5`). For `--logo` only: `python3` + `Pillow`.
