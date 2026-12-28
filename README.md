@@ -4,6 +4,12 @@ Turn a **Franklin R850** mobile hotspot (Boost/Sprint SKU, FCC ID XHG-R850) into
 clean, carrier-neutral AT&T hotspot with a modernised web UI — with a single script,
 **no reflash**, fully reversible.
 
+![R850 Reborn web UI](docs/screenshot.png)
+
+*The reworked home page: live carrier (AT&T) and connection status, a Signal & Performance
+panel (RSRP/RSRQ/SINR gauges plus band, EARFCN, PCI, RSSI, TX power and IP), numeric battery %,
+and an in-page speed test. Wi-Fi names shown are placeholders.*
+
 ## What it does
 
 | Area | Change |
