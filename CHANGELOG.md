@@ -1,5 +1,24 @@
 # Changelog — R850 Reborn
 
+## v1.0.1 — 2026-12-27
+
+Post-release UI and documentation polish (no change to the connection/OMA/radio behaviour).
+
+### UI
+- **Header label** across the whole web UI now reads **"R850 Reborn v1.0"** (bold) instead of
+  "Welcome to your R850" — on Home, Connected Devices, Settings, About, and Support. Enforced two
+  ways: `common.js` sets it at runtime on every page, and the installer sed-replaces the hardcoded
+  text in **every** `*.html` under `/home/www` (not just `index.html`) so non-index pages such as
+  `connected_devices/connected.html` and the Settings sub-pages don't flash the old text on load.
+- Removed the small grey "R850 Reborn v1.0" sub-label under the logo (now redundant with the main
+  header).
+
+### Docs / repo
+- **README:** added a web-UI screenshot (`docs/screenshot.png`, headless render of the live home
+  page; Wi-Fi SSIDs masked for the public repo) and a **Supported LTE bands → US carriers** table.
+- Added **MIT `LICENSE`**; set the repo description and topics.
+- `SHA256SUMS` refreshed for each change.
+
 ## v1.0 — 2026-12-27
 
 First packaged release. Single self-contained installer (`r850-reborn.sh`) with all six web/OLED
