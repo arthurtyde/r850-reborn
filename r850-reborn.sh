@@ -1666,9 +1666,9 @@ cp $A/logo_device_128x36.png   /home/www/images/
 cp $A/favicon_device_16x16.png /home/www/images/
 cp $A/customer_logo.bmp        /resource/image/default/BW/customer_logo.bmp
 chmod 664 /home/www/index.html /home/www/js/common.js /home/www/images/logo_device_*.png /home/www/images/favicon_device_16x16.png
-# unify the header label on every page (common.js also enforces it at runtime; this avoids a load flash)
-for p in /home/www/index.html /home/www/*/index.html; do
-  [ -f "$p" ] && sed -i 's#>Welcome to your R850<#>R850 Reborn v1.0<#g' "$p"
+# unify the header label on every HTML page (common.js also enforces it at runtime; this avoids a load flash)
+for p in $(find /home/www -name '*.html' 2>/dev/null); do
+  if grep -q '>Welcome to your R850<' "$p"; then sed -i 's#>Welcome to your R850<#>R850 Reborn v1.0<#g' "$p"; fi
 done
 sync; mount -o remount,ro /
 md5sum -c $A/installed.md5 >/dev/null 2>&1 || { echo INSTALL_HASH_FAIL; exit 4; }   # item 6
