@@ -1371,7 +1371,11 @@ Y29ubmVjdGVkX2RldmljZXNfbWVudShjb3VudCkgewogICAgdmFyIHNlbGVjdG9yID0gJy5tZW51
 X2RldmljZXMnOwogICAgdmFyICRpY29uID0gJChzZWxlY3Rvcik7CgogICAgdmFyIG5ld1NyYyA9
 ICcvaW1hZ2VzL21lbnVfZGV2aWNlcy0nICsgY291bnQgKyAnXzQweDMwLnBuZyc7CiAgICB2YXIg
 Y3VyU3JjID0gJGljb24uYXR0cignc3JjJyk7CiAgICBpZiAoY3VyU3JjICE9PSBuZXdTcmMpIHsK
-ICAgICAgJGljb24uYXR0cignc3JjJywgbmV3U3JjKTsKICAgIH0KfQoK
+ICAgICAgJGljb24uYXR0cignc3JjJywgbmV3U3JjKTsKICAgIH0KfQoKCi8qIFI4NTAgUmVib3Ju
+OiB1bmlmeSB0aGUgaGVhZGVyIGxhYmVsIGFzICJSODUwIFJlYm9ybiB2MS4wIiAoYm9sZCkgb24g
+ZXZlcnkgcGFnZSAqLwokKGZ1bmN0aW9uKCl7IHRyeSB7ICQoJy5zcHJpbnQtaGVhZGVyLWxhYmVs
+JykuaHRtbCgnUjg1MCBSZWJvcm4gdjEuMCcpLmNzcygnZm9udC13ZWlnaHQnLCc3MDAnKTsgfSBj
+YXRjaChlKXt9IH0pOwo=
 B64_1
 emit logo_device_160x50.png <<'B64_2'
 iVBORw0KGgoAAAANSUhEUgAAAKAAAAAyCAYAAADbYdBlAAAYJElEQVR4nO1de2xc1Z3+zjn3NeOx
@@ -1662,6 +1666,10 @@ cp $A/logo_device_128x36.png   /home/www/images/
 cp $A/favicon_device_16x16.png /home/www/images/
 cp $A/customer_logo.bmp        /resource/image/default/BW/customer_logo.bmp
 chmod 664 /home/www/index.html /home/www/js/common.js /home/www/images/logo_device_*.png /home/www/images/favicon_device_16x16.png
+# unify the header label on every page (common.js also enforces it at runtime; this avoids a load flash)
+for p in /home/www/index.html /home/www/*/index.html; do
+  [ -f "$p" ] && sed -i 's#>Welcome to your R850<#>R850 Reborn v1.0<#g' "$p"
+done
 sync; mount -o remount,ro /
 md5sum -c $A/installed.md5 >/dev/null 2>&1 || { echo INSTALL_HASH_FAIL; exit 4; }   # item 6
 # item 4: checked ucfg writes with read-back
